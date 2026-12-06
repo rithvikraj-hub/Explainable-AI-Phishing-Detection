@@ -1,0 +1,19 @@
+PHISHGUARD - URL MODEL SANITY CHECK
+Date: 2026-10-20 19:39
+
+LEGITIMATE-INTENDED EXAMPLES
+1. microsoft.com ? Legitimate ? 1.53% phishing score
+2. apple.com ? Legitimate ? 0.21%
+3. amazon.com ? Legitimate ? 4.93%
+4. bbc.com ? Legitimate ? 0.11%
+5. python.org ? Legitimate ? 0.32%
+
+SUSPICIOUS-LOOKING EXAMPLES
+1. paypal-login-security-check.example.com/verify ? Phishing ? 100.00%
+2. account-verify-security.example.org/login ? Phishing ? 99.98%
+3. secure-update.example.net/signin ? Phishing ? 100.00%
+
+Note:
+These are preliminary model predictions, not verified real-world
+accuracy measurements. The example.org/.net/.com domains above
+are illustrative test inputs, not confirmed malicious websites.

@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard | AI Phishing Detection</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="#">
+            <span class="brand-icon">🛡</span>
+            <span>PhishGuard<small>AI SECURITY PLATFORM</small></span>
+        </a>
+        <div class="status"><span></span> AI Engine Ready</div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <div class="eyebrow">INTELLIGENT URL SECURITY</div>
+            <h1>Stay one step ahead of <span>phishing.</span></h1>
+            <p>Analyze suspicious URLs using machine learning and understand why a URL receives its prediction.</p>
+        </section>
+
+        <section class="scanner card">
+            <div class="section-heading">
+                <div>
+                    <h2>URL Security Scanner</h2>
+                    <p>Enter a complete URL to analyze its risk.</p>
+                </div>
+                <span class="tag">TF-IDF + Logistic Regression</span>
+            </div>
+
+            <form id="scanForm">
+                <label for="urlInput">Website URL</label>
+                <div class="input-row">
+                    <span class="input-icon">🔗</span>
+                    <input id="urlInput" type="text"
+                        placeholder="https://example.com"
+                        autocomplete="url" required>
+                    <button id="scanButton" type="submit">Analyze URL ↗</button>
+                </div>
+                <p class="hint">Only analyze URLs you are authorized to inspect.</p>
+            </form>
+            <div id="errorMessage" class="error hidden"></div>
+            <div id="loading" class="loading hidden">Analyzing URL with the AI model...</div>
+        </section>
+
+        <section id="resultSection" class="hidden">
+            <div class="section-heading result-title">
+                <div>
+                    <div class="eyebrow">ANALYSIS REPORT</div>
+                    <h2>Scan Results</h2>
+                </div>
+                <span id="resultBadge" class="result-badge">RESULT</span>
+            </div>
+
+            <div class="metrics">
+                <article class="card metric-card">
+                    <p>Classification</p>
+                    <h3 id="predictionValue">—</h3>
+                    <small>Machine learning prediction</small>
+                </article>
+                <article class="card metric-card">
+                    <p>Phishing Score</p>
+                    <h3 id="scoreValue">—</h3>
+                    <div class="progress"><div id="scoreBar"></div></div>
+                    <small>Estimated model probability</small>
+                </article>
+            </div>
+
+            <article class="card explanation-card">
+                <h2>Why this prediction?</h2>
+                <p class="muted">URL character patterns that contributed to the model's prediction.</p>
+                <div id="explanations" class="explanation-list"></div>
+                <p class="disclaimer">
+                    These are model-feature contributions, not proof that a website is malicious.
+                    A low score does not guarantee that a website is safe.
+                </p>
+            </article>
+        </section>
+
+        <section class="card history-card">
+            <div class="section-heading">
+                <div>
+                    <h2>Recent Scan History</h2>
+                    <p>Scans saved in this browser.</p>
+                </div>
+                <button id="clearHistory" class="secondary-button" type="button">Clear history</button>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>URL</th>
+                            <th>Prediction</th>
+                            <th>Phishing score</th>
+                            <th>Scanned at</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyBody">
+                        <tr><td colspan="4" class="empty">No scans yet. Analyze a URL to begin.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </article>
+
+        <footer>
+            <span>PhishGuard · Explainable AI Phishing Detection</span>
+            <span>Research prototype · Predictions may be incorrect</span>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

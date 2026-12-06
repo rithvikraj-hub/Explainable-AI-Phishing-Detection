@@ -1,0 +1,6 @@
+Model,Accuracy (%),Phishing Precision (%),Phishing Recall (%),Phishing F1 (%),ROC-AUC (%),Training Time (seconds),Status
+Linear SVM,99.847,99.995,99.65,99.822,99.908,8.7,Completed
+Random Forest,99.798,99.927,99.606,99.766,99.905,84.23,Completed
+XGBoost,99.754,99.961,99.47,99.715,99.856,47.24,Completed
+Logistic Regression,99.712,99.976,99.358,99.666,99.874,4.38,Completed
+Decision Tree,99.687,99.606,99.669,99.638,99.685,286.59,Completed

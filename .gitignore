@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+dataset/
+ews/
+
+models/*.pkl
+!models/combined_url_model.pkl
