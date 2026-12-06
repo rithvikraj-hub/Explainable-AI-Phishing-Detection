@@ -6,6 +6,12 @@ import os
 import numpy as np
 import re
 from urllib.parse import urlparse
+import __main__
+
+try:
+    from backend.utils.model_features import feature_matrix as saved_feature_matrix
+except ModuleNotFoundError:
+    from utils.model_features import feature_matrix as saved_feature_matrix
 
 app = Flask(__name__)
 CORS(app)
@@ -76,6 +82,7 @@ def check_brand_lookalike(url):
     matches.sort(key=lambda item: item["similarity"], reverse=True)
 
     return matches
+__main__.feature_matrix = saved_feature_matrix
 model = joblib.load(MODEL_PATH)
 
 # Explain the raw URL model using its learned character n-grams.
